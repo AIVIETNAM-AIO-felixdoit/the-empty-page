@@ -199,5 +199,11 @@ function startDrawing(s, btn) {
 }
 
 window.__app = { S, setMode, openPage, closePage, tally };
+async function moreThreads() {
+  if (!import.meta.env.PROD || crossOriginIsolated || !navigator.serviceWorker || sessionStorage.threads) return;
+  sessionStorage.threads = 'tried'; // one reload at most; without it everything still works, only slower
+  try { await navigator.serviceWorker.register(`${base}threads.js`); await navigator.serviceWorker.ready; location.reload(); await new Promise(() => {}); } catch { /* fine */ }
+}
+await Promise.race([moreThreads(), new Promise((r) => setTimeout(r, 4000))]);
 const first = SAMPLES.find((s) => s.key === params.get('chapter')) || SAMPLES[0];
 $('chapter').value = first.key; openSample(first);
