@@ -84,8 +84,10 @@ export async function depiction(img, box) {
 
 export const LABEL_AT = 0.8; // below this the picture stays "unclear"
 
-export function labelFrom(p, smallSide) {
-  if (p.X > 0.6) return 'X';
+export function labelFrom(p, smallSide, sure = true) {
+  // The two picture models can disagree on whether this is a person at all. If the
+  // detector was sure, keep them, but claim nothing about how they are shown.
+  if (p.X > 0.6) return sure ? 'U' : 'X';
   const m = p.M / (p.M + p.F || 1);
   if (smallSide < 48) return 'U'; // too few pixels to say anything about anyone
   return m >= LABEL_AT ? 'M' : m <= 1 - LABEL_AT ? 'F' : 'U';
@@ -95,14 +97,17 @@ export async function findPeople(img) {
   const det = await detector();
   const found = (await det(img, { threshold: 0.7 })).filter((d) => d.label === 'person').sort((a, b) => b.score - a.score);
   const kept = [];
-  for (const d of found) if (!kept.some((k) => iou(k.box, d.box) > 0.7)) kept.push(d);
+  for (const d of found) if (!kept.some((k) => iou(k.box, d.box) > 0.85)) kept.push(d);
   const out = [];
+  // Galaxies reach 95% as a lone "person", so one on its own has to beat that.
+  // In a photo that already holds a sure person, a second one is less surprising.
+  const company = kept.some((d) => d.score >= 0.97);
   for (const d of kept.slice(0, 24)) {
     const b = d.box; b.xmin = Math.max(0, b.xmin); b.ymin = Math.max(0, b.ymin); b.xmax = Math.min(img.width, b.xmax); b.ymax = Math.min(img.height, b.ymax);
     const small = Math.min(b.xmax - b.xmin, b.ymax - b.ymin);
     if (small < 10) continue;
     const p = await depiction(img, b);
-    const g = labelFrom(p, small);
+    const g = labelFrom(p, small, d.score >= 0.97 || (company && d.score >= 0.9));
     if (g === 'X') continue;
     out.push({ box: [b.xmin / img.width, b.ymin / img.height, b.xmax / img.width, b.ymax / img.height].map((v) => +v.toFixed(4)), score: +d.score.toFixed(3), p, g, loops: await cutOut(img, b) });
   }

@@ -18,11 +18,12 @@ const COMMON = new Set(`young black white brown green gray grey stone field well
   step steps ward grant chance hope faith grace joy victor arms legs foot head hand hands temple abbey group
   halley andromeda orion pluto ceres messier magellan galileo rosetta huygens hooker palomar wilson university
   college science nature energy force matter mass figure table chapter section example solution april june august
-  potter walker turner fisher hunter cooper butler archer porter parker shepherd farmer gardner fuller wright`
+  potter walker turner fisher hunter cooper butler archer porter parker shepherd farmer gardner fuller wright
+  more rhodes`
   .split(/\s+/));
 
 // After a name, these words mean the thing, not the person.
-const THING_AFTER = /^\s*(?:'s|’s)?\s*(?:space\s+|gamma[- ]ray\s+|x[- ]ray\s+)?(?:telescope|constant|sequence|flow|time|classification|deep field|ultra|observatory|spacecraft|mission|probe|satellite|crater|galaxy|galaxies|units?|scale|number|counter|tube|lab|laboratory|institute|institution|university|prize|medal|foundation|center|centre|street|city|key|site|scholar|scholars|scholarship|scholarships|catalog|catalogue|center)\b/i;
+const THING_AFTER = /^\s*(?:'s|’s)?\s*(?:space\s+|gamma[- ]ray\s+|x[- ]ray\s+)?(?:telescope|constant|sequence|flow|time|classification|deep field|ultra|observatory|spacecraft|mission|probe|satellite|crater|galaxy|galaxies|units?|scale|number|counter|tube|lab|laboratory|institute|institution|university|prizes?|laureates?|medal|foundation|center|centre|street|city|key|site|scholar|scholars|scholarship|scholarships|catalog|catalogue|center)\b/i;
 const UNIT_BEFORE = /(?:\d|×|\bper|\/)\s*$/;
 
 export const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -30,6 +31,13 @@ const surnameOf = (n) => {
   const w = fold(n).replace(/,? (?:Jr|Sr|II|III|IV)\.?$/, '').split(/\s+/);
   return w[w.length - 1].toLowerCase();
 };
+
+/** Every part of the short name is in the long one, in order: "Anna Draper", "Mary Anna Draper". */
+export function sameName(short, long) {
+  const a = fold(short).toLowerCase().split(/\s+/), b = fold(long).toLowerCase().split(/\s+/); if (a.length < 2) return false;
+  let i = 0; for (const w of b) if (w === a[i]) i++;
+  return i === a.length && a.at(-1) === b.at(-1);
+}
 
 export function buildIndex(rows) {
   const full = new Map(), first = new Map(), bySur = new Map();
@@ -98,7 +106,9 @@ export function findInText(text, index, spotted = []) {
     }
   }
   // 2. People the model spotted who have no record.
-  for (const s of spotted) {
+  for (const { start, end } of spotted) {
+    // The model sometimes stops inside a word: "Knell" for Kneller.
+    const s = { start, end: end + (/[\p{L}]$/u.test(text.slice(start, end)) ? /^[\p{L}-]*/u.exec(text.slice(end))[0].length : 0) };
     const raw = text.slice(s.start, s.end);
     if (!free(s.start, s.end) || raw.trim().length < 3) continue;
     const w = raw.trim().split(/\s+/);
@@ -148,6 +158,11 @@ export function findPronouns(text) {
 
 export function analyseChapterText(pages, index, spottedByPage = []) {
   const perPage = pages.map((t, i) => findInText(t, index, spottedByPage[i] || []));
+  // "Annie Cannon" later in a chapter about Annie Jump Cannon is the same person.
+  const all = perPage.flat(), recorded = all.filter((h) => h.id);
+  for (const h of all) if (!h.id) {
+    const q = recorded.find((r) => sameName(h.name, r.name)); if (q) Object.assign(h, { g: q.g, id: q.id, name: q.name, why: 'record' });
+  }
   const known = new Map();
   const note = (h) => {
     const s = surnameOf(h.name);

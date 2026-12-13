@@ -73,7 +73,7 @@ async function open(data, title, saved, sample) {
     if (run !== S.run) return;
     S.people = Object.fromEntries(women.map((w) => [w.id, w]));
     S.result = res; res.pages.forEach((p, i) => S.sheets[i]?.setData(p)); pinNotes(); show();
-    say(ch.total > MAX_PAGES ? `Checked the first ${MAX_PAGES} of ${ch.total} pages` : '', 1);
+    say([ch.total > MAX_PAGES && `Checked the first ${MAX_PAGES} of ${ch.total} pages.`, res.skipped && `${res.skipped} pictures could not be read, so they are not counted.`].filter(Boolean).join(' '), 1);
     window.__result = res;
   } catch (e) {
     if (run !== S.run) return; console.error(e);
@@ -160,6 +160,7 @@ const WORDS = { M: 'a man', F: 'a woman', U: 'not clear' };
 function fix(s, i) {
   const p = s.data.people[i], d = $('fix');
   const why = p.via === 'caption' ? `The caption names ${p.name || 'the people here'}.`
+    : p.via === 'picture' && p.g === 'U' ? 'Too small or too doubtful to judge from the picture, so nobody is counted here.'
     : p.via === 'picture' ? `Guessed from the picture alone: ${Math.round((100 * p.p.M) / (p.p.M + p.p.F || 1))}% shown as a man.` : 'Set by you.';
   d.innerHTML = '<form method="dialog"><h2></h2><p></p><div class="row"><button value="M">A man</button><button value="F">A woman</button><button value="U">Not clear</button><button value="X">Not a person</button></div><button value="" class="plain">Keep it</button></form>';
   d.querySelector('h2').textContent = `Shown as ${WORDS[p.g]}`; d.querySelector('p').textContent = why;

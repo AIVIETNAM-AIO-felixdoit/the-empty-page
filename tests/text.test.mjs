@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildIndex, analyseChapterText, findPronouns, givenNameLean } from '../app/src/pipeline/text.js';
+import { buildIndex, analyseChapterText, findPronouns, givenNameLean, sameName } from '../app/src/pipeline/text.js';
 import { splitSentences, passages, focus } from '../app/src/pipeline/suggest.js';
 import { clean, outlines, grow } from '../app/src/pipeline/trace.js';
 import { labelFrom } from '../app/src/pipeline/models.js';
@@ -31,6 +31,14 @@ test('no record and an uncommon first name stays unclear', () => {
   assert.deepEqual(names([t], [[span('Brandon Lawton'), span('Maria Lopez')]]), [['Brandon Lawton', 'U'], ['Maria Lopez', 'F']]);
   assert.equal(givenNameLean(idx, 'Vera'), null);
 });
+test('a name the model cut short is read to the end of the word', () => {
+  const t = 'A portrait by Godfrey Kneller, now lost.'; const at = t.indexOf('Godfrey');
+  assert.deepEqual(names([t], [[{ start: at, end: at + 'Godfrey Knell'.length }]]), [['Godfrey Kneller', 'U']]);
+});
+test('a shorter form of a name is the same person', () => {
+  assert.ok(sameName('Anna Draper', 'Mary Anna Draper')); assert.ok(sameName('Annie Cannon', 'Annie Jump Cannon'));
+  assert.ok(!sameName('Draper', 'Henry Draper')); assert.ok(!sameName('Anna Draper', 'Henry Draper'));
+});
 test('pronouns are whole words', () => {
   assert.deepEqual(findPronouns('She saw the helium; his theory, then hers.').map((p) => p.g), ['F', 'M', 'F']);
 });
@@ -46,7 +54,9 @@ test('focus shows the sentence that overlaps the biography', () => {
 test('small or doubtful pictures are never called', () => {
   assert.equal(labelFrom({ M: 0.9, F: 0.05, X: 0.05 }, 20), 'U');
   assert.equal(labelFrom({ M: 0.5, F: 0.4, X: 0.1 }, 200), 'U');
-  assert.equal(labelFrom({ M: 0.1, F: 0.1, X: 0.8 }, 200), 'X');
+  assert.equal(labelFrom({ M: 0.1, F: 0.1, X: 0.8 }, 200, false), 'X');
+  // Detector sure, judge says it is no person: keep them, claim nothing (Chemistry, page 38).
+  assert.equal(labelFrom({ M: 0.07, F: 0.01, X: 0.92 }, 200, true), 'U');
   assert.equal(labelFrom({ M: 0.8, F: 0.05, X: 0.15 }, 200), 'M');
 });
 test('outlines close, specks go, holes fill', () => {
