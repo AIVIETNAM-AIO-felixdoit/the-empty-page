@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Empty Page</title>
+<meta name="description" content="Cut every man out of a textbook chapter and see who is left. Then add the women whose work belongs there.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317604f'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M7 4h18v24H7zM16 9a4 4 0 0 0-2.6 7c-2.6 1-4.4 3.4-4.4 7v5h14v-5c0-3.600-1.800-6-4.400-7A4 4 0 0 0 16 9z'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="bar">
+  <h1>The Empty Page</h1>
+  <label class="pick"><span>Chapter</span><select id="chapter"></select></label>
+  <label class="open"><input type="file" id="file" accept="application/pdf">Check your own PDF</label>
+  <button class="plain" id="about" type="button">How it works</button>
+</header>
+<main>
+  <section class="mat" aria-label="Pages">
+    <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    <div class="pages" id="pages"></div>
+    <div class="closer" id="closer" hidden></div>
+  </section>
+  <aside class="ledger" id="ledger" aria-label="What we found"></aside>
+</main>
+<div class="switch" role="radiogroup" aria-label="Show the chapter" id="switch">
+  <label><input type="radio" name="mode" value="print" checked><span>As printed</span></label>
+  <label><input type="radio" name="mode" value="cut"><span>Men cut out</span></label>
+  <label><input type="radio" name="mode" value="add"><span>Women added</span></label>
+</div>
+<dialog id="fix"></dialog>
+<dialog id="how"></dialog>
+<section id="report" aria-hidden="true"></section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
