@@ -15,3 +15,5 @@ video/build/
 video/hf/node_modules/
 video/out/
 video/vo/
+video/hf/assets/
+video/hf/snaps*/

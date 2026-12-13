@@ -1,0 +1,74 @@
+<template>
+  <style>@font-face{font-family:'Schib';src:url('assets/fonts/schibsted.woff2') format('woff2');font-weight:400 900}
+#root{position:absolute;inset:0;color:#14211d;font-family:'Schib',sans-serif;overflow:hidden}
+.mat{position:absolute;inset:-160px;background-color:#17604f;background-image:linear-gradient(#2c7362 3px,transparent 3px),linear-gradient(90deg,#2c7362 3px,transparent 3px),linear-gradient(rgba(44,115,98,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(44,115,98,.5) 1.5px,transparent 1.5px);background-size:200px 200px,200px 200px,40px 40px,40px 40px}
+.sh{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 14px 18px rgba(0,0,0,.32))}
+.slip{position:absolute;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.28)}
+.hi{background:#ffe03a}
+.full{position:absolute;inset:0}
+
+#hw-pg{position:absolute;left:-20px;top:-330px;width:1263px;height:1635px}#hw-pg img{position:absolute;width:100%}#hw-pg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hw-clip{position:absolute;left:0;top:0;width:1250px;height:1080px;transform-origin:40% 60%}
+#hw-list{position:absolute;left:1190px;top:128px;width:660px}
+.st{background:#fff;padding:20px 30px 24px;margin-bottom:18px;box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 20px rgba(0,0,0,.28)}
+.st b{display:block;font-size:44px;font-weight:800;letter-spacing:-.015em;line-height:1.15}.st span{font-size:30px;color:#55655f}
+#hw-s4{background:#ffe03a}#hw-s4 span{color:#14211d}
+#hw-tag{position:absolute;left:500px;top:690px;background:#14211d;color:#fff;padding:14px 24px 17px;font-size:34px;font-weight:700}
+#hw-two{position:absolute;inset:0}
+#hw-tab{position:absolute;left:310px;top:170px;width:1300px;height:740px;background:#fff;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden}
+#hw-bar{height:84px;background:#e3eae7;padding:16px 0 0 30px}#hw-bar div{display:inline-block;background:#fff;border-radius:14px 14px 0 0;padding:14px 40px 20px;font-size:30px;font-weight:700}
+#hw-up{position:absolute;left:80px;top:170px}#hw-up b{display:block;font-size:330px;line-height:.9;font-weight:870;letter-spacing:-.05em}#hw-up span{font-size:50px;font-weight:700}
+.ok{position:absolute;left:640px;font-size:46px;font-weight:700;background:#eef3f1;padding:24px 34px 28px;width:570px}
+#hw-three{position:absolute;inset:0}
+#hw-fig{position:absolute;left:210px;top:210px;width:940px;background:#fff;padding:34px;box-shadow:0 24px 44px rgba(0,0,0,.4)}#hw-fig img{display:block;width:100%}#hw-fig svg{position:absolute;left:34px;top:34px}
+#hw-nc{position:absolute;left:1240px;top:330px;width:520px}#hw-nc div{background:#fff;padding:30px 40px 36px;box-shadow:0 14px 26px rgba(0,0,0,.35);font-size:44px;font-weight:700;line-height:1.2}#hw-nc div:first-child{background:#8a5cf0;color:#fff;font-size:84px;font-weight:840;margin-bottom:22px;letter-spacing:-.02em}
+</style>
+  <div id="root" data-composition-id="how" data-width="1920" data-height="1080">
+    <div id="how-wrap" class="full"><div class="mat" id="how-mat"></div>
+
+      <div id="hw-one" class="full"><div id="hw-clip"><div id="hw-pg"><img class="sh" src="assets/p17.png"><svg viewBox="0 0 1469 1901"><rect id="hw-box" x="547" y="772" width="372" height="444" fill="none" stroke="#ffe03a" stroke-width="10"/><path id="hw-out" d="M719.5 772.3L759.8 772.3L767.3 776.9L773.3 776.9L780.7 782.9L786.7 784.3L788.4 787.4L791.3 787.4L804.7 799.4L807.8 799.4L818.2 810.0L818.2 812.9L822.7 814.3L830.2 829.4L834.7 853.4L834.7 870.0L827.3 904.6L830.2 904.6L830.2 907.4L837.8 907.4L837.8 918.0L833.3 939.1L828.7 943.4L828.7 948.0L813.8 949.4L813.8 946.6L809.3 946.6L806.4 949.4L806.4 963.1L803.3 967.7L798.7 999.1L806.4 1000.6L810.7 1011.1L816.7 1015.7L818.2 1021.7L822.7 1026.2L837.8 1030.6L839.3 1033.7L846.7 1035.1L855.6 1039.7L857.3 1042.6L863.3 1042.6L864.7 1045.7L869.3 1045.7L872.2 1050.2L882.7 1053.1L882.7 1056.2L885.6 1056.2L888.7 1060.6L894.7 1060.6L920.2 1074.2L920.2 1159.7L917.0 1161.4L918.7 1189.9L917.0 1212.2L912.7 1221.4L878.2 1222.8L875.3 1219.9L875.3 1215.4L867.6 1215.4L867.6 1201.9L845.3 1201.9L845.3 1209.4L822.7 1209.4L821.3 1198.8L818.2 1198.8L818.2 1189.9L821.3 1189.9L822.7 1177.7L807.8 1174.8L807.8 1170.2L800.4 1170.2L800.4 1189.9L795.8 1189.9L791.3 1189.9L789.8 1177.7L783.8 1182.2L783.8 1185.4L777.8 1185.4L777.8 1216.8L763.0 1215.4L763.0 1222.8L547.2 1221.4L547.2 1102.8L551.8 1098.2L560.6 1095.1L563.8 1090.8L574.1 1087.7L575.8 1083.1L581.8 1083.1L583.2 1080.2L589.2 1078.8L589.2 1075.7L593.5 1075.7L593.5 1072.8L598.1 1072.8L601.2 1068.2L604.1 1068.2L604.1 1065.1L608.6 1065.1L611.5 1060.6L616.1 1060.6L623.5 1053.1L631.0 1050.2L634.1 1045.7L638.6 1045.7L640.1 1042.6L646.1 1041.1L650.6 1030.6L653.5 1030.6L658.1 1015.7L661.0 1015.7L665.5 1011.1L659.5 997.7L659.5 990.0L656.6 987.1L653.5 937.7L647.5 922.6L647.5 846.0L650.6 844.6L650.6 835.4L655.0 830.9L656.6 822.0L667.0 802.3L674.4 794.9L686.4 788.9L689.5 784.3Z" fill="rgba(255,224,58,.28)" stroke="#14211d" stroke-width="7" stroke-linejoin="round"/></svg><img id="hw-w" src="assets/p17_words.png" style="background:none"></div></div>
+        <div id="hw-tag">90% shown as a man</div>
+        <div id="hw-list"><div class="st" id="hw-s0"><b>Find people</b><span>DETR</span></div><div class="st" id="hw-s1"><b>Trace the outline</b><span>SlimSAM</span></div><div class="st" id="hw-s2"><b>Judge how they are shown</b><span>CLIP</span></div><div class="st" id="hw-s3"><b>Read names</b><span>BERT, then 25,000 Wikidata records</span></div><div class="st" id="hw-s4"><b>Match passages to women</b><span>MiniLM, 1,631 biographies</span></div></div></div>
+      <div id="hw-two"><div id="hw-tab"><div id="hw-bar"><div>The Empty Page</div></div><div id="hw-up"><b>0</b><span>pages uploaded</span></div><div class="ok" id="hw-k1" style="top:190px">No account</div><div class="ok" id="hw-k2" style="top:330px">No API key</div><div class="ok" id="hw-k3" style="top:470px">Your book stays here</div></div></div>
+      <div id="hw-three"><div id="hw-fig"><img src="assets/unclear.png"><svg id="hw-us"></svg></div><div id="hw-nc"><div id="hw-x1">Not clear</div><div id="hw-x2">Never cut out, never counted as a man or a woman</div></div></div>
+
+    </div>
+  </div>
+  <script>
+    const CUES = [[1.2, 11.68], [13.33, 4.68], [18.46, 4.56]], D = 24.22;
+    const tl = gsap.timeline({ paused: true });
+    const S = (i) => CUES[i][0], E = (i) => CUES[i][0] + CUES[i][1], L = (i) => CUES[i][1];
+    const $ = (id) => document.getElementById(id);
+    const up = (sel, at, d = 0.7) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+    const words = (id, at, step = 0.08) => { const e = $(id); const t = e.textContent.trim().split(/\s+/); e.innerHTML = t.map((w) => '<span style="display:inline-block;white-space:pre">' + w + ' </span>').join(''); tl.fromTo(e.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: step }, at); };
+    const count = (id, to, at, d = 1.3) => { const n = { v: 0 }; tl.fromTo(n, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => ($(id).textContent = Math.round(n.v).toLocaleString("en-US")) }, at); };
+    if ("how" !== "intro") tl.fromTo("#how-wrap", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+    tl.fromTo("#how-mat", { x: 0, y: 0 }, { x: -60, y: -34, duration: D, ease: "sine.inOut" }, 0);
+
+    const L0 = L(0), at = [0.12, 0.27, 0.37, 0.52, 0.66].map((q) => S(0) + q * L0);
+    at.forEach((t, i) => tl.fromTo("#hw-s" + i, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, t));
+    const draw = (id, t, d) => { const e = $(id), q = e.getTotalLength(); tl.fromTo(e, { strokeDasharray: q, strokeDashoffset: q }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, t); };
+    draw("hw-box", at[0], 0.9); draw("hw-out", at[1], 1.2); tl.fromTo("#hw-out", { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.6, ease: "power2.out" }, at[1] + 1.0);
+    tl.fromTo("#hw-box", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, at[1] + 0.8);
+    tl.fromTo("#hw-tag", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, at[2] + 0.2);
+    tl.fromTo("#hw-w", { opacity: 0, y: 0 }, { opacity: 1, y: -12, duration: 0.8, ease: "power2.out" }, at[3]);
+    tl.fromTo("#hw-w", { filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" }, { filter: "drop-shadow(0 12px 8px rgba(0,0,0,.45))", duration: 0.8, ease: "power2.out" }, at[3]);
+    tl.fromTo("#hw-clip", { scale: 1, y: 0 }, { scale: 1.06, y: -60, duration: S(1), ease: "sine.inOut" }, 0);
+    const a = S(1) - 0.35;
+    tl.fromTo("#hw-one", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, a);
+    tl.fromTo("#hw-two", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, a);
+    tl.fromTo("#hw-tab", { y: 70, scale: 0.96 }, { y: 0, scale: 1.02, duration: 1.2, ease: "expo.out" }, a);
+    up("#hw-up", S(1) + 0.1); up("#hw-k3", S(1) + L(1) * 0.3); up("#hw-k1", S(1) + L(1) * 0.55); up("#hw-k2", S(1) + L(1) * 0.78);
+    tl.fromTo("#hw-two", { scale: 1 }, { scale: 1.025, duration: S(2) - a, ease: "sine.inOut" }, a);
+    const b = S(2) - 0.35;
+    tl.fromTo("#hw-two", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }, b);
+    tl.fromTo("#hw-three", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, b);
+    tl.fromTo("#hw-fig", { y: 60, rotation: -2 }, { y: 0, rotation: -0.6, duration: 0.9, ease: "power3.out" }, b);
+    const U = {"w": 1170, "h": 879, "paths": ["M603.5 400.0L632.0 403.5L638.0 415.5L635.0 441.0L641.5 444.0L641.5 450.0L654.0 450.0L660.0 475.0L660.0 516.0L654.0 522.0L654.0 562.5L647.5 581.5L638.0 675.0L635.0 681.5L622.5 681.5L613.0 678.5L610.0 662.5L594.5 662.5L594.5 637.5L585.0 616.0L582.0 575.0L575.5 562.5L566.5 562.5L563.0 553.5L566.5 487.5L572.5 475.0L572.5 459.5L582.0 450.0L582.0 422.0L591.0 422.0L594.5 409.5Z", "M644.5 397.0L675.5 400.0L672.5 431.5L682.0 431.5L700.5 459.5L700.5 506.5L694.5 509.5L694.5 516.0L685.0 519.0L682.0 528.5L675.5 606.5L669.5 612.5L650.5 612.5L641.5 606.5L635.0 606.5L635.0 572.0L641.5 553.5L638.0 506.5L647.5 506.5L647.5 491.0L641.5 481.5L641.5 465.5L629.0 462.5L619.5 453.5L619.5 444.0L613.0 444.0L613.0 403.5L629.0 403.5L635.0 409.5L635.0 425.0L641.5 425.0Z", "M572.5 384.5L588.0 384.5L594.5 406.5L613.0 406.5L613.0 541.0L572.5 541.0L557.0 537.5L550.5 512.5L535.0 512.5L532.0 503.5L532.0 459.5L538.0 441.0L544.5 428.0L563.0 415.5L563.0 394.0Z"]}; const sv = $("hw-us"); sv.setAttribute("viewBox", "0 0 " + U.w + " " + U.h); sv.setAttribute("width", 872); sv.setAttribute("height", 872 * U.h / U.w);
+    U.paths.forEach((d, i) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "path"); e.setAttribute("d", d); e.setAttribute("fill", "rgba(138,92,240,.25)"); e.setAttribute("stroke", "#8a5cf0"); e.setAttribute("stroke-width", U.w / 200); sv.appendChild(e); const q = e.getTotalLength(); tl.fromTo(e, { strokeDasharray: q, strokeDashoffset: q, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: 1.1, ease: "power1.inOut" }, S(2) + 0.3 + i * 0.25); });
+    up("#hw-x1", S(2) + L(2) * 0.45); up("#hw-x2", S(2) + L(2) * 0.68);
+    tl.fromTo("#hw-three", { scale: 1 }, { scale: 1.03, duration: D - b, ease: "sine.inOut" }, b);
+
+    window.__timelines["how"] = tl;
+  </script>
+</template>

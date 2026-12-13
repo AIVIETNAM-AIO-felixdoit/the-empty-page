@@ -1,0 +1,73 @@
+<template>
+  <style>@font-face{font-family:'Schib';src:url('assets/fonts/schibsted.woff2') format('woff2');font-weight:400 900}
+#root{position:absolute;inset:0;color:#14211d;font-family:'Schib',sans-serif;overflow:hidden}
+.mat{position:absolute;inset:-160px;background-color:#17604f;background-image:linear-gradient(#2c7362 3px,transparent 3px),linear-gradient(90deg,#2c7362 3px,transparent 3px),linear-gradient(rgba(44,115,98,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(44,115,98,.5) 1.5px,transparent 1.5px);background-size:200px 200px,200px 200px,40px 40px,40px 40px}
+.sh{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 14px 18px rgba(0,0,0,.32))}
+.slip{position:absolute;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.28)}
+.hi{background:#ffe03a}
+.full{position:absolute;inset:0}
+
+#dm-frame{position:absolute;left:150px;top:34px;width:1620px;height:1012px;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 3px 4px rgba(0,0,0,.4),0 26px 50px rgba(0,0,0,.42)}
+#dm-cam,.dw{position:absolute;inset:0;transform-origin:50% 50%}
+.dmv{position:absolute;left:0;top:0;width:1620px;height:1012px;object-fit:cover}
+.dmc{position:absolute;left:96px;bottom:70px;z-index:5}
+#dc3{bottom:auto;top:84px}
+.dmc span{display:inline-block;background:#ffe03a;padding:20px 34px 24px;font-size:42px;font-weight:760;box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.35)}
+</style>
+  <div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+    <div id="demo-wrap" class="full"><div class="mat" id="demo-mat"></div>
+
+      <div id="dm-frame"><div id="dm-cam"><div class="dw" id="dw0"><video id="dv0" class="clip dmv" src="assets/demo.mp4" data-start="0.000" data-duration="6.160" data-media-start="0.000" data-playback-rate="0.7630" data-track-index="2" muted playsinline></video></div><div class="dw" id="dw1"><video id="dv1" class="clip dmv" src="assets/demo.mp4" data-start="5.810" data-duration="9.600" data-media-start="4.500" data-playback-rate="0.6000" data-track-index="3" muted playsinline></video></div><div class="dw" id="dw2"><video id="dv2" class="clip dmv" src="assets/demo.mp4" data-start="15.060" data-duration="4.430" data-media-start="10.000" data-playback-rate="1.1512" data-track-index="2" muted playsinline></video></div><div class="dw" id="dw3"><video id="dv3" class="clip dmv" src="assets/demo.mp4" data-start="19.140" data-duration="13.080" data-media-start="15.200" data-playback-rate="0.7569" data-track-index="3" muted playsinline></video></div><div class="dw" id="dw4"><video id="dv4" class="clip dmv" src="assets/demo.mp4" data-start="31.870" data-duration="12.120" data-media-start="25.100" data-playback-rate="0.6436" data-track-index="2" muted playsinline></video></div><div class="dw" id="dw5"><video id="dv5" class="clip dmv" src="assets/demo.mp4" data-start="43.640" data-duration="8.680" data-media-start="32.900" data-playback-rate="1.0253" data-track-index="3" muted playsinline></video></div><div class="dw" id="dw6"><video id="dv6" class="clip dmv" src="assets/demo.mp4" data-start="51.970" data-duration="5.630" data-media-start="41.800" data-playback-rate="1.0835" data-track-index="2" muted playsinline></video></div></div></div>
+      <div class="dmc" id="dc0"><span>A real, open textbook</span></div><div class="dmc" id="dc1"><span>Caption checked against Wikidata</span></div><div class="dmc" id="dc2"><span>Men cut out</span></div><div class="dmc" id="dc3"><span>Vera Rubin, matched to the passage on rotation</span></div><div class="dmc" id="dc4"><span>Ida Noddack, on the fission page</span></div><div class="dmc" id="dc5"><span>Passage and biography side by side</span></div><div class="dmc" id="dc6"><span>Every label can be corrected</span></div>
+
+    </div>
+  </div>
+  <script>
+    const CUES = [[1.1, 4.56], [6.11, 8.8], [15.36, 2.44], [19.44, 12.28], [32.17, 11.32], [43.94, 7.88], [52.27, 4.2]], D = 57.6;
+    const tl = gsap.timeline({ paused: true });
+    const S = (i) => CUES[i][0], E = (i) => CUES[i][0] + CUES[i][1], L = (i) => CUES[i][1];
+    const $ = (id) => document.getElementById(id);
+    const up = (sel, at, d = 0.7) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+    const words = (id, at, step = 0.08) => { const e = $(id); const t = e.textContent.trim().split(/\s+/); e.innerHTML = t.map((w) => '<span style="display:inline-block;white-space:pre">' + w + ' </span>').join(''); tl.fromTo(e.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: step }, at); };
+    const count = (id, to, at, d = 1.3) => { const n = { v: 0 }; tl.fromTo(n, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => ($(id).textContent = Math.round(n.v).toLocaleString("en-US")) }, at); };
+    if ("demo" !== "intro") tl.fromTo("#demo-wrap", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+    tl.fromTo("#demo-mat", { x: 0, y: 0 }, { x: -60, y: -34, duration: D, ease: "sine.inOut" }, 0);
+    tl.to("#dm-cam", { scale: 1.0, x: -0.0, y: -0.0, duration: 1.5, ease: "power2.inOut" }, 0.100);
+    tl.to("#dm-cam", { scale: 1.0450, x: 0.0, y: 0.0, duration: 4.310, ease: "sine.inOut" }, 1.600);
+    tl.fromTo("#dc0", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 0.900);
+    tl.fromTo("#dc0", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.360);
+    tl.fromTo("#dw1", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 5.810);
+    tl.to("#dm-cam", { scale: 1.35, x: 283.5, y: 82.0, duration: 1.5, ease: "power2.inOut" }, 5.910);
+    tl.to("#dm-cam", { scale: 1.4107, x: 332.7, y: 85.7, duration: 7.750, ease: "sine.inOut" }, 7.410);
+    tl.fromTo("#dc1", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 6.710);
+    tl.fromTo("#dc1", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 14.610);
+    tl.fromTo("#dw2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 15.060);
+    tl.to("#dm-cam", { scale: 1.3, x: 243.0, y: 52.6, duration: 1.5, ease: "power2.inOut" }, 15.160);
+    tl.to("#dm-cam", { scale: 1.3585, x: 290.4, y: 55.0, duration: 2.580, ease: "sine.inOut" }, 16.660);
+    tl.fromTo("#dc2", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 15.960);
+    tl.fromTo("#dc2", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 18.690);
+    tl.fromTo("#dw3", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 19.140);
+    tl.to("#dm-cam", { scale: 1.25, x: -202.5, y: 0.0, duration: 1.5, ease: "power2.inOut" }, 19.240);
+    tl.to("#dm-cam", { scale: 1.3062, x: -248.1, y: 0.0, duration: 11.230, ease: "sine.inOut" }, 20.740);
+    tl.fromTo("#dc3", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 20.040);
+    tl.fromTo("#dc3", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 31.420);
+    tl.fromTo("#dw4", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 31.870);
+    tl.to("#dm-cam", { scale: 1.25, x: -202.5, y: 0.0, duration: 1.5, ease: "power2.inOut" }, 31.970);
+    tl.to("#dm-cam", { scale: 1.3062, x: -211.6, y: 0.0, duration: 10.270, ease: "sine.inOut" }, 33.470);
+    tl.fromTo("#dc4", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 32.770);
+    tl.fromTo("#dc4", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 43.190);
+    tl.fromTo("#dw5", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 43.640);
+    tl.to("#dm-cam", { scale: 1.3, x: -243.0, y: -131.6, duration: 1.5, ease: "power2.inOut" }, 43.740);
+    tl.to("#dm-cam", { scale: 1.3585, x: -290.4, y: -137.5, duration: 6.830, ease: "sine.inOut" }, 45.240);
+    tl.fromTo("#dc5", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 44.540);
+    tl.fromTo("#dc5", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 51.520);
+    tl.fromTo("#dw6", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 51.970);
+    tl.to("#dm-cam", { scale: 1.3, x: 210.6, y: 0.0, duration: 1.5, ease: "power2.inOut" }, 52.070);
+    tl.to("#dm-cam", { scale: 1.3585, x: 220.1, y: 0.0, duration: 4.130, ease: "sine.inOut" }, 53.570);
+    tl.fromTo("#dc6", { opacity: 0, y: 40, rotation: 3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, 52.870);
+    tl.fromTo("#dc6", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 57.150);
+    tl.fromTo("#dm-frame", { y: 60, scale: 0.96 }, { y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+
+    window.__timelines["demo"] = tl;
+  </script>
+</template>
