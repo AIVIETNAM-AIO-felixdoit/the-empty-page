@@ -2,7 +2,7 @@
 import * as pdfjs from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { openPdf, readText, findFigures, renderPage, boxesFor, snapToGaps } from './pdf.js';
-import { buildIndex, analyseChapterText } from './text.js';
+import { buildIndex, analyseChapterText, sameName } from './text.js';
 import { passages, suggest, focus } from './suggest.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
@@ -60,15 +60,22 @@ const toPage = (r, [x, y, w, h]) => ({
   loops: r.loops.map((l) => l.map(([a, b]) => [+(x + a * w).toFixed(1), +(y + b * h).toFixed(1)])),
 });
 
-/** If the caption names the one person in a figure, trust the record over the look. */
-function readCaption(people, fig, words) {
+/**
+ * If the caption opens with the person's name, trust the record over the look.
+ * Only its first line counts: further down, names are often people the figure
+ * is about, not people in it.
+ */
+function readCaption(people, fig, words, runs) {
   if (!people.length) return;
   const [x, y, w, h] = fig;
-  const under = words.filter((q) => q.kind === 'name' && q.id && q.boxes.some(([bx, by, bw]) => by > y + h - 4 && by < y + h + 34 && bx + bw > x - 160 && bx < x + w + 160));
-  const who = new Map(under.map((q) => [q.id, q]));
-  if (people.length === 1 && who.size >= 1) { const q = [...who.values()][0]; Object.assign(people[0], { g: q.g, via: 'caption', name: q.name }); }
-  else if (people.length > 1 && who.size === people.length && new Set([...who.values()].map((q) => q.g)).size === 1) {
-    for (const p of people) Object.assign(p, { g: under[0].g, via: 'caption' });
+  const near = ([bx, by, bw]) => by > y + h - 4 && by < y + h + 34 && bx + bw > x - 160 && bx < x + w + 160;
+  const top = Math.min(...runs.filter((r) => r.str.trim().length > 3 && near([r.x, r.y, r.w])).map((r) => r.y));
+  const under = words.filter((q) => q.kind === 'name' && q.id && q.boxes.some((b) => near(b) && b[1] < top + 7));
+  const who = new Map(under.map((q) => [q.id, q])), all = [...who.values()];
+  if (!all.length || all.some((q) => q.g !== all[0].g)) return;
+  if (people.length === 1) Object.assign(people[0], { g: all[0].g, via: 'caption', name: all.length === 1 ? all[0].name : undefined });
+  else if (all.length === people.length) {
+    for (const p of people) Object.assign(p, { g: all[0].g, via: 'caption' });
   }
 }
 
@@ -77,7 +84,7 @@ export async function analyse(chapter, tell = () => {}) {
   const texts = [];
   for (const { page } of chapter.pages) texts.push(await readText(page));
   const figures = []; for (const { page } of chapter.pages) figures.push(await findFigures(page));
-  const nFig = figures.flat().length; const steps = nFig + chapter.pages.length; let done = 0;
+  const nFig = figures.flat().length; const steps = nFig + chapter.pages.length; let done = 0, skipped = 0;
 
   const spotted = [];
   for (let i = 0; i < texts.length; i++) {
@@ -94,9 +101,14 @@ export async function analyse(chapter, tell = () => {}) {
     if (!list.length && texts[i].text.length < 40) list = [[0, 0, texts[i].width, texts[i].height]];
     for (const fig of list) {
       tell({ step: 'pictures', page: i, done: done++, steps, fig });
-      const px = pixels(chapter.pages[i].canvas, fig);
-      const found = (await ask('people', px, [px.data])).map((r) => toPage(r, fig));
-      readCaption(found, fig, pages[i].words); pages[i].people.push(...found);
+      const look = () => { const px = pixels(chapter.pages[i].canvas, fig); return ask('people', px, [px.data]); };
+      let seen;
+      try { seen = await look(); } catch { // usually out of memory: start the worker afresh, then try once more
+        worker.terminate(); worker = null; ready.done = false; await ready();
+        try { seen = await look(); } catch { seen = []; skipped++; }
+      }
+      const found = seen.map((r) => toPage(r, fig));
+      readCaption(found, fig, pages[i].words, texts[i].runs); pages[i].people.push(...found);
       tell({ step: 'found', page: i, done, steps, people: found });
     }
   }
@@ -104,13 +116,15 @@ export async function analyse(chapter, tell = () => {}) {
   const pass = passages(texts.map((t) => t.text));
   const vecs = pass.length ? await ask('embed', pass.map((p) => p.text)) : [];
   const already = new Set(pages.flatMap((p) => p.words.map((q) => q.id)).filter(Boolean));
+  const loose = [...new Set(pages.flatMap((p) => p.words.filter((q) => q.kind === 'name' && !q.id).map((q) => q.name)))];
+  for (const w of W) if (loose.some((n) => sameName(n, w.name))) already.add(w.id);
   const ideas = suggest(pass, vecs, W, B, already, 6).map(({ id, score, page, text: passage, chunk }) => {
     const text = focus(passage, W.find((w) => w.id === id).parts[chunk]);
     // Where the passage starts on the page, so the note can point at it.
     const at = texts[page].text.indexOf(text.slice(0, 40)); const b = at < 0 ? null : boxesFor(texts[page].runs, at, at + 40)[0];
     return { id, score: +score.toFixed(3), page, text, chunk, y: b ? +b[1].toFixed(1) : null };
   });
-  return { version: 1, pages, ideas };
+  return { version: 1, pages, ideas, skipped };
 }
 
 /** Someone drew a box round a person we missed. */
