@@ -1,0 +1,45 @@
+<template>
+  <style>@font-face{font-family:'Schib';src:url('assets/fonts/schibsted.woff2') format('woff2');font-weight:400 900}
+#root{position:absolute;inset:0;color:#14211d;font-family:'Schib',sans-serif;overflow:hidden}
+.mat{position:absolute;inset:-160px;background-color:#17604f;background-image:linear-gradient(#2c7362 3px,transparent 3px),linear-gradient(90deg,#2c7362 3px,transparent 3px),linear-gradient(rgba(44,115,98,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(44,115,98,.5) 1.5px,transparent 1.5px);background-size:200px 200px,200px 200px,40px 40px,40px 40px}
+.sh{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 14px 18px rgba(0,0,0,.32))}
+.slip{position:absolute;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.28)}
+.hi{background:#ffe03a}
+.full{position:absolute;inset:0}
+
+#ou-pg{position:absolute;left:190px;top:70px;width:911px;height:1179px}#ou-pg img{position:absolute;width:100%;left:0;top:0}
+#ou-man{left:337.3px!important;top:107.9px!important;width:236.2px!important}
+#ou-note{position:absolute;left:730px;top:420px;width:400px;background:#ffe03a;padding:34px 36px 42px;box-shadow:0 2px 3px rgba(0,0,0,.3),0 18px 28px rgba(0,0,0,.38)}#ou-note b{display:block;font-size:62px;font-weight:840;line-height:1.02;letter-spacing:-.02em}#ou-note span{display:block;margin-top:14px;font-size:32px;font-weight:600;line-height:1.25}
+#ou-r{position:absolute;left:1210px;top:330px;width:640px;color:#fff}#ou-t{font-size:110px;line-height:.98;font-weight:870;letter-spacing:-.04em}#ou-s{margin-top:32px;font-size:44px;font-weight:650;line-height:1.25}#ou-u{margin-top:44px;font-size:30px;font-weight:600;color:#ffe03a;white-space:nowrap}#ou-h{margin-top:10px;font-size:28px;color:#cfe3dc}
+</style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-wrap" class="full"><div class="mat" id="outro-mat"></div>
+
+      <div id="ou-pg"><img class="sh" src="assets/p3_cut.png"><img id="ou-w" src="assets/p3_words.png"><img id="ou-man" src="assets/p3_man.png"></div>
+      <div id="ou-note"><b>Vera Rubin</b><span>Showed that galaxies rotate too fast for the matter we can see</span></div>
+      <div id="ou-r"><div id="ou-t">The Empty Page</div><div id="ou-s">Check the book on your desk.</div><div id="ou-u">github.com/AIVIETNAM-AIO-felixdoit<br>/the-empty-page</div><div id="ou-h">InnovateHER Hackathon 2026</div></div>
+
+    </div>
+  </div>
+  <script>
+    const CUES = [[1.6, 4.6]], D = 11.2;
+    const tl = gsap.timeline({ paused: true });
+    const S = (i) => CUES[i][0], E = (i) => CUES[i][0] + CUES[i][1], L = (i) => CUES[i][1];
+    const $ = (id) => document.getElementById(id);
+    const up = (sel, at, d = 0.7) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+    const words = (id, at, step = 0.08) => { const e = $(id); const t = e.textContent.trim().split(/\s+/); e.innerHTML = t.map((w) => '<span style="display:inline-block;white-space:pre">' + w + ' </span>').join(''); tl.fromTo(e.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: step }, at); };
+    const count = (id, to, at, d = 1.3) => { const n = { v: 0 }; tl.fromTo(n, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => ($(id).textContent = Math.round(n.v).toLocaleString("en-US")) }, at); };
+    if ("outro" !== "intro") tl.fromTo("#outro-wrap", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+    tl.fromTo("#outro-mat", { x: 0, y: 0 }, { x: -60, y: -34, duration: D, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#ou-pg", { y: 90 }, { y: 0, duration: 1.0, ease: "power3.out" }, 0);
+    tl.fromTo("#ou-man", { y: 900, rotation: 18, opacity: 1 }, { y: 0, rotation: 0, duration: 1.3, ease: "power3.out" }, 0.5);
+    tl.fromTo("#ou-w", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.8);
+    tl.fromTo("#ou-note", { opacity: 0, y: -110, rotation: 12, scale: 1.2 }, { opacity: 1, y: 0, rotation: 2, scale: 1, duration: 0.8, ease: "expo.out" }, S(0) + L(0) * 0.55);
+    tl.fromTo("#ou-note", { rotation: 2 }, { rotation: 3.2, duration: 3, ease: "sine.inOut", immediateRender: false }, S(0) + L(0) * 0.55 + 0.85);
+    const e = E(0); words("ou-t", e - 0.1, 0.1); up("#ou-s", e + 0.5); up("#ou-u", e + 0.9); up("#ou-h", e + 1.1);
+    tl.fromTo("#outro-wrap", { scale: 1 }, { scale: 1.03, duration: D, ease: "sine.inOut" }, 0);
+
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
