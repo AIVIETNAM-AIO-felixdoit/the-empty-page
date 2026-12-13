@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/
+.hyperframes/
+video/snaps/
+video/renders/
