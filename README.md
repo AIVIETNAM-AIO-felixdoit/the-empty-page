@@ -131,5 +131,6 @@ Smaller ones: "More accurate dates" was read as Thomas More, the island of Rhode
 - Biographies: English Wikipedia contributors, CC BY-SA 4.0. Portraits load from Wikimedia Commons under the licence on each file.
 - Models: [DETR](https://huggingface.co/Xenova/detr-resnet-50), [SlimSAM](https://huggingface.co/Xenova/slimsam-77-uniform), [CLIP](https://huggingface.co/Xenova/clip-vit-base-patch32), [BERT NER](https://huggingface.co/Xenova/bert-base-NER) and [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2), run with Transformers.js.
 - Libraries: pdf.js, Transformers.js, Vite, and the Schibsted Grotesk typeface (OFL). The demo video was made with HyperFrames and Playwright.
+- AI tools: built with coding help from Claude Code, which also helped with the write-up and the video. The thumbnail was AI-generated.
 
 The code is under the [MIT license](LICENSE). The biographies in `app/public/data/women.json` stay under CC BY-SA 4.0, and the sample chapters under CC BY 4.0.
