@@ -5,12 +5,15 @@
 **Open a science textbook, cut out every man, see what is left, then add the women who belong there.**
 
 [![Live demo](https://img.shields.io/badge/demo-live-17604f)](https://aivietnam-aio-felixdoit.github.io/the-empty-page/)
+[![Video](https://img.shields.io/badge/video-2_min-c4302b)](https://youtu.be/25DfUpmAZHY)
 [![Runs in the browser](https://img.shields.io/badge/runs_in-the_browser-ffe03a)](#how-it-works)
 [![Transformers.js](https://img.shields.io/badge/models-Transformers.js-8a5cf0)](https://github.com/huggingface/transformers.js)
 ![InnovateHER Hackathon](https://img.shields.io/badge/InnovateHER-Hackathon_2026-2c7362)
 [![MIT license](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
 - **[Live demo](https://aivietnam-aio-felixdoit.github.io/the-empty-page/)**: four real textbook chapters are ready to open, and any PDF can be checked
+- **[Demo video](https://youtu.be/25DfUpmAZHY)**: 2 minutes 19 seconds
+- **[Devpost submission](https://devpost.com/software/the-gift-council)**: write-up and gallery
 - **Track**: Education & Opportunity
 - Built during the **InnovateHER Hackathon: Girls Who Code** (Devpost, December 2026)
 
